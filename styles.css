@@ -1,0 +1,45 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100dvw;
+    padding: 0;
+    margin: 0;
+}
+
+#main, #body {
+    width: 100%;
+}
+
+#main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#body {
+    display: grid;
+    width: 90%;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+
+    border: 1px solid red;
+}
+
+#card_counter,
+#card_acceleration {
+    grid-row: 2;
+    text-align: center;
+
+    border: 2px solid green;
+}
+
+#card_counter {
+    grid-column: 1 / span 3;
+}
+
+#card_acceleration {
+    grid-column: span 3;
+}
