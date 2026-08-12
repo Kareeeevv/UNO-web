@@ -3,6 +3,32 @@
 document.addEventListener("DOMContentLoaded", function() {
     const MAIN = /**@type {HTMLDivElement}*/(document.querySelector("#main"));
 
+    const actualRound = /**@type {HTMLSpanElement}*/(document.querySelector("span#actual_round"));
+    const actualPlaySpan = /**@type {HTMLSpanElement}*/(document.querySelector("span#actual_play"));
+    let actualPlay = Number(actualPlaySpan.textContent[15]);
+
+    const playersInput = /**@type {HTMLInputElement}*/(document.querySelector("#players > input"));
+    const playersBtn = /**@type {HTMLButtonElement}*/(document.querySelector("#players > button"));
+    /**@type {number}*/
+    let players = 0;
+
+    /**
+     * 
+     * @param {KeyboardEvent | PointerEvent} e
+     */
+    const playersListener = (e) => {
+        if (e instanceof KeyboardEvent)
+            if (e.key !== "Enter") return;
+
+        if (playersInput.value !== "") {
+            players = Number(playersInput.value);
+            actualPlaySpan.textContent = `Jugada actual: ${actualPlay} / ${players}`;
+        }
+    }
+
+    playersInput.addEventListener("keypress", playersListener);
+    playersBtn.addEventListener("click", playersListener);
+
     const cardCounter = /**@type {HTMLSpanElement}*/(document.getElementById("counter"));
     const counterButton = /**@type {HTMLButtonElement}*/(document.querySelector("#card_counter > .add"));
     const counterSuccess = /**@type {HTMLDivElement}*/(document.querySelector(".basic_green"));
@@ -17,6 +43,17 @@ document.addEventListener("DOMContentLoaded", function() {
 
             counterSuccess.style.display = "block";
             counterSuccess.style.animation = "Pulse 1s ease-out forwards";
+
+            if (actualPlaySpan.textContent[19] !== "X"){
+                if (actualPlay < players){
+                    actualPlaySpan.textContent = `Jugada actual: ${++actualPlay} / ${players}`
+
+                } else {
+                    actualRound.textContent = `Ronda actual: ${Number(actualRound.textContent[14]) + 1}`
+                    actualPlay = 0;
+                    actualPlaySpan.textContent = `Jugada actual: ${++actualPlay} / ${players}`
+                }
+            }
 
             setTimeout(() => {
                 counterSuccess.style.display = "none";

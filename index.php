@@ -21,42 +21,19 @@
             <div id="eating_sums" class="main_element">
                 <h2>Sumatorias</h2>
                 <ul id="sums">
-                    <li class="victim">
-                        <span>0</span>
-                        <button class="add2">+2</button>
-                        <button class="add4">+4</button>
-                        <button class="add6">+6</button>
-                        <button class="add10">+10</button>
-                        <button class="add_reset">Reset</button>
-                    </li>
-                    <li class="victim">
-                        <span>0</span>
-                        <button class="add2">+2</button>
-                        <button class="add4">+4</button>
-                        <button class="add6">+6</button>
-                        <button class="add10">+10</button>
-                        <button class="add_reset">Reset</button>
-                    </li>
-                    <li class="victim">
-                        <span>0</span>
-                        <button class="add2">+2</button>
-                        <button class="add4">+4</button>
-                        <button class="add6">+6</button>
-                        <button class="add10">+10</button>
-                        <button class="add_reset">Reset</button>
-                    </li>
-                    <li class="victim">
-                        <span>0</span>
-                        <button class="add2">+2</button>
-                        <button class="add4">+4</button>
-                        <button class="add6">+6</button>
-                        <button class="add10">+10</button>
-                        <button class="add_reset">Reset</button>
-                    </li>
+                    
                     <button id="reset_all">Reset All</button>
                 </ul>
                 
                 <div class="basic_crimson"></div>
+            </div>
+            <div id="general_stats" class="main_element">
+                <span id="players">Cantidad de jugadores:
+                    <input maxlength="1" type="number">
+                    <button>✅</button>
+                </span>
+                <span id="actual_round">Ronda actual: 1</span>
+                <span id="actual_play">Jugada actual: 1 / X</span>
             </div>
             <div id="card_acceleration" class="main_element">
                 <h2>Aceleración</h2>
