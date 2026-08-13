@@ -13,6 +13,8 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Zen+Dots&display=swap');
     </style>
+
+    <script type="module" src="./sumsListeners.js"></script>
 </head>
 <body>
     <div id="main">
