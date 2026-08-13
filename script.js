@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }, 1000);
         
         sumCounters.forEach(counter => {
-            counter.textContent = "0";
+            counter.textContent = "7";
         });
     });
 });

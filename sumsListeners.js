@@ -44,7 +44,7 @@ export function sumsListeners(
 
         sumResets[i].addEventListener("click", () => {
             let actualSum = Number(sumCounters[i].textContent);
-            actualSum = 0;
+            actualSum = 7;
             sumCounters[i].textContent = String(actualSum);
         });
     }
